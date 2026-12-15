@@ -1,6 +1,6 @@
 import type { LeadPayload } from '../types/lead';
 
-const API_URL = 'https://8cd2d84iii.execute-api.us-east-1.amazonaws.com/prod/lead';
+const API_URL = 'https://840eaf07a1f2c5a8-189-217-81-163.serveousercontent.com/api/leads';
 
 export function initLeadForm(): void {
   const form = document.getElementById('leadForm') as HTMLFormElement | null;
@@ -31,13 +31,13 @@ export function initLeadForm(): void {
     }
   });
 
-  // 2. Envío validado y protegido hacia AWS API Gateway
+  // 2. Envío validado hacia API local
   form.addEventListener('submit', async (e: SubmitEvent) => {
     e.preventDefault();
 
     const formData = new FormData(form);
 
-    // Bloqueo anti-bots (Honeypot): si el campo oculto tiene texto, abortamos sin llamar a AWS
+    // Bloqueo anti-bots (Honeypot): si el campo oculto tiene texto, abortamos
     if (formData.get('website_url')) {
       form.reset();
       return;
@@ -63,7 +63,7 @@ export function initLeadForm(): void {
     const payload: LeadPayload = {
       whatsapp: rawPhone,
       email: String(formData.get('email') ?? '').trim(),
-      rubro: finalRubro,
+      business_type: finalRubro,
       timestamp: new Date().toISOString()
     };
 

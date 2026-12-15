@@ -1,6 +1,6 @@
 export interface LeadPayload {
     whatsapp: string;
     email: string;
-    rubro: string;
+    business_type: string;
     timestamp: string;
 }
