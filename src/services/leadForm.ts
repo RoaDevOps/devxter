@@ -1,6 +1,6 @@
 import type { LeadPayload } from '../types/lead';
 
-const API_URL = 'https://d94030d7ca13960a-189-217-81-163.serveousercontent.com/api/leads';
+const API_URL = 'https://ac1e9b34d1b17197-189-217-81-163.serveousercontent.com/api/leads';
 
 export function initLeadForm(): void {
   const form = document.getElementById('leadForm') as HTMLFormElement | null;
