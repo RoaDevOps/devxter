@@ -1,3 +1,21 @@
+const enlaces = document.querySelectorAll('.links a');
+
+enlaces.forEach((enlace) => {
+  enlace.addEventListener('click', () => {
+    // 1. Quitar 'activo' y aria-current a todos
+    enlaces.forEach((item) => {
+      item.classList.remove('activo');
+      item.removeAttribute('aria-current');
+    });
+
+    // 2. Agregar 'activo' y aria-current solo al que recibió el clic
+    enlace.classList.add('activo');
+    enlace.setAttribute('aria-current', 'page');
+  });
+});
+
+
+
 export function initNavbarAndScroll(): void {
   const nav = document.getElementById('nav');
   const menu = document.getElementById('menu');

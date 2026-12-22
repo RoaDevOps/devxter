@@ -1,57 +1,179 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="DevXter: desarrollo web, estrategia digital y soluciones tecnológicas para empresas en CDMX.">
+  <meta name="theme-color" content="#0b090e">
+  <meta name="description"
+    content="DevXter: desarrollo web, estrategia digital y soluciones tecnológicas para empresas en CDMX.">
   <title>DevXter | Desarrollo web, estrategia y soluciones digitales · CDMX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
   <style>
-    :root { --bg-base: #0f172a; --text-main: #f8fafc; --accent-soft: #38bdf8; }
-    html, body { margin: 0; padding: 0; background-color: var(--bg-base); color: var(--text-main); }
-    body.intro-active { overflow: hidden !important; height: 100dvh; }
-    body.intro-active #app-view { opacity: 0; pointer-events: none; }
-    #app-view { transition: opacity 0.4s ease; }
-    #intro-overlay { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 999999; background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #0c4a6e 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; user-select: none; }
-    #intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    #intro-subtitle { position: absolute; bottom: 12vh; left: 0; right: 0; z-index: 2; margin: 0; padding: 0 24px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(10px, 2.6vw, 13px); line-height: 1.6; letter-spacing: 3.5px; color: #cbd5e1; text-transform: uppercase; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(16px); }
-    #intro-subtitle strong { color: var(--accent-soft); }
+    :root {
+      /* Fondos oscuros con matices cálidos de obsidiana */
+      --bg: #0b090e;
+      /* Fondo principal oscuro y profundo */
+      --panel: #131018;
+      /* Paneles principales, barras y tarjetas */
+      --panel2: #1c1824;
+      /* Paneles secundarios o tarjetas elevadas */
+
+      /* Tipografía y textos legibles */
+      --text: #fcf9f2;
+      /* Texto principal en blanco cálido/champagne */
+      --muted: #948b9b;
+      /* Texto secundario y etiquetas atenuadas */
+
+      /* Acentos de marca (Inspirados en DEVXTER) */
+      --accent: #e5b842;
+      /* Dorado insignia del logo DEVXTER */
+      --accent-soft: #f5c754;
+      /* Dorado claro para hovers, enlaces y resaltados */
+      --accent-red: #e11d48;
+      /* Rojo carmesí del acento del logo para CTAs, badges y alertas */
+
+      /* Bordes, divisores y líneas de diseño */
+      --line: rgba(229, 184, 66, 0.14);
+      /* Bordes sutiles en tono dorado translúcido */
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body.intro-active {
+      overflow: hidden !important;
+      height: 100dvh;
+    }
+
+    body.intro-active #app-view {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #app-view {
+      transition: opacity 0.4s ease;
+    }
+
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 999999;
+      background: linear-gradient(135deg, #0b090e 0%, #131018 70%, #241914 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #intro-subtitle {
+      position: absolute;
+      bottom: 12vh;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      margin: 0;
+      padding: 0 24px;
+      font-family: Montserrat, sans-serif;
+      font-weight: 600;
+      font-size: clamp(10px, 2.6vw, 13px);
+      line-height: 1.6;
+      letter-spacing: 3.5px;
+      color: #d6d0dc;
+      text-transform: uppercase;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+    }
+
+    #intro-subtitle strong {
+      color: var(--accent-soft);
+    }
   </style>
+
+
 </head>
+
+
+
+
+
 <body class="intro-active" data-theme="corporate-light-slate">
   <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
     <canvas id="intro-canvas"></canvas>
     <p class="intro-subtitle" id="intro-subtitle"><strong>DEVXTER</strong> · DESARROLLO WEB Y SOLUCIONES DIGITALES</p>
   </div>
   <div id="app-view" class="app-view">
+
+
+
+
     <header class="nav" id="nav">
       <a class="brand" href="#inicio" aria-label="DevXter inicio" title="Doble clic para repetir intro">
         <img src="/img/devxter-logo.png" alt="DevXter" width="46" height="46">
         <span>DEVXTER</span>
       </a>
+
       <nav class="links" id="menu">
-        <a href="#inicio">Inicio</a>
-        <a href="#servicios">Servicios</a>
+        <a class="activo" aria-current="page" href="#inicio">Inicio</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#clientes">Clientes</a>
         <a href="#contacto">Contacto</a>
         <a class="menu-wa-btn" href="https://wa.me/525621650710" target="_blank" rel="noopener">Hablar por WhatsApp</a>
       </nav>
+
       <div class="nav-right">
-        <a class="wa-outline" href="https://wa.me/525621650710" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="wa-outline" href="https://wa.me/525621650710" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+            <path
+              d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+          </svg>
+          WhatsApp
+        </a>
         <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
       </div>
+
     </header>
+
+
+
+
+
+
+
+
+
     <main>
       <section class="hero" id="inicio">
         <div class="hero-glow"></div>
         <div class="hero-copy reveal">
           <p class="eyebrow">DEVXTER · DESARROLLO WEB Y TECNOLOGÍA · CDMX</p>
           <h1>Soluciones digitales <em>claras y confiables</em></h1>
-          <p class="lead">Construimos sitios web, herramientas digitales y estrategias ordenadas para empresas que buscan crecer sin complicaciones.</p>
+          <p class="lead">Construimos sitios web, herramientas digitales y estrategias ordenadas para empresas que
+            buscan crecer sin complicaciones.</p>
           <div class="actions">
             <a class="btn primary" href="#contacto">Solicitar consulta <b>→</b></a>
             <a class="btn secondary" href="#servicios">Ver servicios</a>
@@ -67,8 +189,10 @@
             <div class="grid-lines"></div>
             <div class="panel-top">
               <div class="panel-tabs" role="tablist" aria-label="Explorar DevXter">
-                <button type="button" class="panel-tab is-active" id="tab-servicios" role="tab" aria-selected="true" aria-controls="view-servicios">Servicios</button>
-                <button type="button" class="panel-tab" id="tab-nosotros" role="tab" aria-selected="false" aria-controls="view-nosotros">Nosotros y Proceso</button>
+                <button type="button" class="panel-tab is-active" id="tab-servicios" role="tab" aria-selected="true"
+                  aria-controls="view-servicios">Servicios</button>
+                <button type="button" class="panel-tab" id="tab-nosotros" role="tab" aria-selected="false"
+                  aria-controls="view-nosotros">Nosotros y Proceso</button>
               </div>
               <span class="panel-meta">DEVXTER · CDMX</span>
             </div>
@@ -80,18 +204,32 @@
                   <span>Enfoque práctico y sobrio para cada etapa de tu empresa.</span>
                 </div>
                 <div class="service-tabs-list" id="serviceSelector">
-                  <button type="button" class="service-pill is-active" data-service-key="Páginas Web" data-service-num="01" data-service-desc="Sitios rápidos, claros y adaptables para presentar tu empresa y captar prospectos.">01 · Páginas Web</button>
-                  <button type="button" class="service-pill" data-service-key="Redes Sociales" data-service-num="02" data-service-desc="Presencia constante y alineada con el tono profesional de tu marca.">02 · Redes Sociales</button>
-                  <button type="button" class="service-key service-pill" data-service-key="Publicidad ADS" data-service-num="03" data-service-desc="Campañas enfocadas en atraer contactos relevantes con seguimiento claro.">03 · Publicidad ADS</button>
-                  <button type="button" class="service-pill" data-service-key="Fotografía y Video" data-service-num="04" data-service-desc="Registro visual limpio y profesional de tu equipo, espacios y servicios.">04 · Fotografía y Video</button>
-                  <button type="button" class="service-pill" data-service-key="Soluciones Digitales" data-service-num="05" data-service-desc="Integraciones, formularios y herramientas a medida para tu operación.">05 · Soluciones Digitales</button>
+                  <button type="button" class="service-pill is-active" data-service-key="Páginas Web"
+                    data-service-num="01"
+                    data-service-desc="Sitios rápidos, claros y adaptables para presentar tu empresa y captar prospectos.">01
+                    · Páginas Web</button>
+                  <button type="button" class="service-pill" data-service-key="Redes Sociales" data-service-num="02"
+                    data-service-desc="Presencia constante y alineada con el tono profesional de tu marca.">02 · Redes
+                    Sociales</button>
+                  <button type="button" class="service-key service-pill" data-service-key="Publicidad ADS"
+                    data-service-num="03"
+                    data-service-desc="Campañas enfocadas en atraer contactos relevantes con seguimiento claro.">03 ·
+                    Publicidad ADS</button>
+                  <button type="button" class="service-pill" data-service-key="Fotografía y Video" data-service-num="04"
+                    data-service-desc="Registro visual limpio y profesional de tu equipo, espacios y servicios.">04 ·
+                    Fotografía y Video</button>
+                  <button type="button" class="service-pill" data-service-key="Soluciones Digitales"
+                    data-service-num="05"
+                    data-service-desc="Integraciones, formularios y herramientas a medida para tu operación.">05 ·
+                    Soluciones Digitales</button>
                 </div>
                 <div class="panel-detail-box" id="serviceDetailBox">
                   <div class="detail-head">
                     <span class="detail-num" id="detailNum">01</span>
                     <h3 id="detailTitle">Páginas Web</h3>
                   </div>
-                  <p id="detailDesc">Sitios rápidos, claros y adaptables para presentar tu empresa y captar prospectos.</p>
+                  <p id="detailDesc">Sitios rápidos, claros y adaptables para presentar tu empresa y captar prospectos.
+                  </p>
                   <a class="detail-cta" id="detailCta" href="#contacto">Consultar →</a>
                 </div>
               </div>
@@ -99,7 +237,9 @@
               <div class="panel-view" id="view-nosotros" role="tabpanel" aria-labelledby="tab-nosotros" hidden>
                 <div class="panel-intro">
                   <strong>Nosotros y Proceso · Sin pasos de más</strong>
-                  <span>Combinamos criterio técnico, diseño limpio y estrategia para entregar sitios y soluciones útiles que se entienden y se mantienen con facilidad. Trabajamos desde Ciudad de México con negocios y organizaciones que valoran la claridad, los tiempos cumplidos y la buena ejecución.</span>
+                  <span>Combinamos criterio técnico, diseño limpio y estrategia para entregar sitios y soluciones útiles
+                    que se entienden y se mantienen con facilidad. Trabajamos desde Ciudad de México con negocios y
+                    organizaciones que valoran la claridad, los tiempos cumplidos y la buena ejecución.</span>
                 </div>
                 <div class="process-compact-list">
                   <div class="process-item">
@@ -137,9 +277,55 @@
           <span class="swipe-hint" aria-hidden="true">Desliza para ver más →</span>
         </div>
         <div class="exclientes-grid">
-          <article class="cliente-card reveal"><div class="cliente-imagen"><img src="/img/CAMPIRANO.jpeg" alt="Proyecto realizado para El Campirano" loading="lazy"><span class="cliente-categoria">RESTAURANTE BUFFET</span></div><div class="cliente-contenido"><span class="cliente-comillas">“</span><blockquote>En El Campirano estamos muy contentos con el trabajo de DevXter en Facebook e Instagram. Supieron transmitir la esencia de nuestro restaurante y darle una presentación más cuidada a nuestras publicaciones. Gracias, DevXter por tu dedicación y por ayudarnos a mostrar lo que hacemos con tanto cariño.</blockquote><div class="cliente-footer"><div><h3>El Campirano</h3><p>Restaurante Buffet</p></div><span class="cliente-numero">01</span></div></div></article>
-          <article class="cliente-card reveal"><div class="cliente-imagen"><img src="/img/VILLA.jpeg" alt="Proyecto realizado para Villa Península" loading="lazy"><span class="cliente-categoria">HOTEL</span></div><div class="cliente-contenido"><span class="cliente-comillas">“</span><blockquote>DevXter nos ayudó a llevar la esencia de Villa Península a nuestra página web: un espacio acogedor, rodeado de naturaleza y pensado para descansar. Estamos muy contentos con el resultado y con la dedicación de DevXter durante el proyecto.</blockquote><div class="cliente-footer"><div><h3>Villa Península</h3><p>Hotel</p></div><span class="cliente-numero">02</span></div><a class="cliente-link" href="https://www.hotelvillapeninsula.com/blank-1" target="_blank" rel="noopener">Visitar sitio web <span>↗</span></a></div></article>
-          <article class="cliente-card reveal"><div class="cliente-imagen"><img src="/img/OPORTUNIDAD.jpeg" alt="Proyecto realizado para Una Oportunidad Más" loading="lazy"><span class="cliente-categoria">CENTRO DE REHABILITACIÓN</span></div><div class="cliente-contenido"><span class="cliente-comillas">“</span><blockquote>DevXter nos ayudó a transmitir la esencia de Una Oportunidad Más en nuestra página web y Facebook: respeto, esperanza y acompañamiento para las personas y sus familias. Agradecemos a DevXter por escuchar nuestra visión y reflejarla con sensibilidad y dedicación.</blockquote><div class="cliente-footer"><div><h3>Una Oportunidad Más</h3><p>Centro de Rehabilitación</p></div><span class="cliente-numero">03</span></div><a class="cliente-link" href="https://unaoportunidadmas.mx/" target="_blank" rel="noopener">Visitar sitio web <span>↗</span></a></div></article>
+          <article class="cliente-card reveal">
+            <div class="cliente-imagen"><img src="/img/CAMPIRANO.jpeg" alt="Proyecto realizado para El Campirano"
+                loading="lazy"><span class="cliente-categoria">RESTAURANTE BUFFET</span></div>
+            <div class="cliente-contenido"><span class="cliente-comillas">“</span>
+              <blockquote>En El Campirano estamos muy contentos con el trabajo de DevXter en Facebook e Instagram.
+                Supieron transmitir la esencia de nuestro restaurante y darle una presentación más cuidada a nuestras
+                publicaciones. Gracias, DevXter por tu dedicación y por ayudarnos a mostrar lo que hacemos con tanto
+                cariño.</blockquote>
+              <div class="cliente-footer">
+                <div>
+                  <h3>El Campirano</h3>
+                  <p>Restaurante Buffet</p>
+                </div><span class="cliente-numero">01</span>
+              </div>
+            </div>
+          </article>
+          <article class="cliente-card reveal">
+            <div class="cliente-imagen"><img src="/img/VILLA.jpeg" alt="Proyecto realizado para Villa Península"
+                loading="lazy"><span class="cliente-categoria">HOTEL</span></div>
+            <div class="cliente-contenido"><span class="cliente-comillas">“</span>
+              <blockquote>DevXter nos ayudó a llevar la esencia de Villa Península a nuestra página web: un espacio
+                acogedor, rodeado de naturaleza y pensado para descansar. Estamos muy contentos con el resultado y con
+                la dedicación de DevXter durante el proyecto.</blockquote>
+              <div class="cliente-footer">
+                <div>
+                  <h3>Villa Península</h3>
+                  <p>Hotel</p>
+                </div><span class="cliente-numero">02</span>
+              </div><a class="cliente-link" href="https://www.hotelvillapeninsula.com/blank-1" target="_blank"
+                rel="noopener">Visitar sitio web <span>↗</span></a>
+            </div>
+          </article>
+          <article class="cliente-card reveal">
+            <div class="cliente-imagen"><img src="/img/OPORTUNIDAD.jpeg"
+                alt="Proyecto realizado para Una Oportunidad Más" loading="lazy"><span class="cliente-categoria">CENTRO
+                DE REHABILITACIÓN</span></div>
+            <div class="cliente-contenido"><span class="cliente-comillas">“</span>
+              <blockquote>DevXter nos ayudó a transmitir la esencia de Una Oportunidad Más en nuestra página web y
+                Facebook: respeto, esperanza y acompañamiento para las personas y sus familias. Agradecemos a DevXter
+                por escuchar nuestra visión y reflejarla con sensibilidad y dedicación.</blockquote>
+              <div class="cliente-footer">
+                <div>
+                  <h3>Una Oportunidad Más</h3>
+                  <p>Centro de Rehabilitación</p>
+                </div><span class="cliente-numero">03</span>
+              </div><a class="cliente-link" href="https://unaoportunidadmas.mx/" target="_blank" rel="noopener">Visitar
+                sitio web <span>↗</span></a>
+            </div>
+          </article>
         </div>
       </section>
       <section class="contact" id="contacto">
@@ -150,21 +336,25 @@
           <a class="btn wa-cta" href="https://wa.me/525621650710" target="_blank" rel="noopener">Hablar por WhatsApp</a>
         </div>
         <form id="leadForm" class="lead-form reveal" novalidate>
-          <input type="text" name="website_hp" id="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+          <input type="text" name="website_hp" id="website_hp" tabindex="-1" autocomplete="off"
+            style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
           <label>WhatsApp<input name="whatsapp" type="tel" placeholder="55 0000 0000" required></label>
           <label>Correo<input name="email" type="email" placeholder="contacto@empresa.com" required></label>
-          <label>¿A qué se dedica tu negocio?<input name="rubro" type="text" placeholder="Comercio, servicios, industria..." required></label>
+          <label>¿A qué se dedica tu negocio?<input name="rubro" type="text"
+              placeholder="Comercio, servicios, industria..." required></label>
           <button class="btn primary" id="submitBtn" type="submit">Enviar solicitud →</button>
           <p id="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
     <footer>
-      <a class="brand" href="#inicio" title="Doble clic para repetir intro"><img src="/img/devxter-logo.png" alt="DevXter" width="46" height="46"><span>DEVXTER</span></a>
+      <a class="brand" href="#inicio" title="Doble clic para repetir intro"><img src="/img/devxter-logo.png"
+          alt="DevXter" width="46" height="46"><span>DEVXTER</span></a>
       <p>Desarrollo Web · Estrategia · Soluciones Digitales · CDMX</p>
       <small>© 2026 DevXter. Todos los derechos reservados.</small>
     </footer>
-    <a class="wa-float" href="https://wa.me/525621650710" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">WA</a>
+    <a class="wa-float" href="https://wa.me/525621650710" target="_blank" rel="noopener"
+      aria-label="Contactar por WhatsApp">WA</a>
   </div>
   <script type="module" src="/src/main.ts"></script>
 
@@ -222,4 +412,5 @@
     })();
   </script>
 </body>
+
 </html>
