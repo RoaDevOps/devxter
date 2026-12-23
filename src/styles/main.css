@@ -203,7 +203,7 @@ a {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
-    gap: 56px;
+    gap: 60px;
     position: relative;
 }
 
@@ -214,14 +214,14 @@ a {
     left: -160px;
     top: 140px;
     background: var(--accent);
-    filter: blur(150px);
+    filter: blur(160px);
     opacity: 0.12;
     pointer-events: none;
 }
 
 .eyebrow {
-    font: 600 11.5px Montserrat, sans-serif;
-    letter-spacing: 2px;
+    font: 600 12px Montserrat, sans-serif;
+    letter-spacing: 3px;
     color: var(--accent-soft);
     margin: 0 0 18px;
 }
@@ -304,35 +304,6 @@ a {
     background: rgba(34, 197, 94, 0.2);
 }
 
-.benefits {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-}
-
-.benefits>div {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-}
-
-.benefits b {
-    color: var(--accent-soft);
-    font: 700 14px Montserrat, sans-serif;
-}
-
-.benefits span {
-    display: grid;
-}
-
-.benefits small {
-    color: var(--muted);
-    font-size: 12.5px;
-    margin-top: 2px;
-}
 
 .hero-visual {
     min-height: 440px;
@@ -653,7 +624,7 @@ a {
 .exclientes-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 25px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -663,15 +634,23 @@ a {
     display: flex;
     flex-direction: column;
     background: rgba(11, 9, 14, 0.78);
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
-    transition: border-color 0.22s ease, transform 0.22s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        0 16px 32px rgba(0, 0, 0, 0.35);
 }
 
+.cliente-card.reveal.visible:hover,
 .cliente-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(245, 199, 84, 0.45);
+    transform: translateY(-8px);
+    border-color: rgba(245, 199, 84, 0.55);
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(245, 199, 84, 0.12);
 }
 
 .cliente-imagen {
@@ -760,6 +739,7 @@ a {
     font-size: 13px;
     font-weight: 600;
 }
+
 
 .contact {
     margin: 64px 7vw 80px;
@@ -1171,4 +1151,54 @@ footer small {
     font-size: 13px;
     line-height: 1.45;
     color: var(--muted);
+}
+
+
+
+
+.nosotros {
+    min-height: 700px;
+    padding: 132px 7vw 64px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.card-nosotros {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+.card-nosotros h1 {
+    font-family: Montserrat, sans-serif;
+    font-size: clamp(40px, 4.8vw, 68px);
+    line-height: 1.06;
+    letter-spacing: -1.8px;
+    margin: 0;
+}
+
+.card-nosotros h1 em {
+    font-style: normal;
+    color: var(--accent-soft);
+}
+
+.parrafo-nosotros {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Pega los elementos a la izquierda */
+    text-align: left;
+    /* Alinea las líneas de texto a la izquierda */
+    align-self: flex-start;
+    /* Si el padre es flex, asegura que esta caja también se pegue a la izquierda */
+    width: 100%;
+    /* Opcional: para que ocupe todo el ancho disponible */
+}
+
+.parrafo-nosotros p {
+    margin-left: 0;
+    line-height: 1.5;
+    /* Recomendado para párrafos; 1.06 es muy apretado */
 }
