@@ -1,6 +1,6 @@
 import type { LeadPayload } from '../types/lead';
 
-const API_URL = 'https://api.devxter.com/api/leads';
+const API_URL = import.meta.env.VITE_API_URL || 'https://api.devxter.com/api/leads';
 
 export function initLeadForm(): void {
   const form = document.getElementById('leadForm') as HTMLFormElement | null;
